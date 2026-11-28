@@ -6,6 +6,6 @@ collections:
   projects:
     output: true
 
-# Blog posts live in _posts/ and are served at /blog/<title>/
-permalink: /blog/:title/
+# Posts live in _posts/ and are served at /writing/<title>/ (/blog is taken by a separate project site)
+permalink: /writing/:title/
 markdown: kramdown
