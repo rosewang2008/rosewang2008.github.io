@@ -6,7 +6,7 @@ $(function() {
         $('li .active.button', $(this).parent().parent()).removeClass('active');
         $(this).addClass('active');
 
-        $('.tab-pane.active', $(href).parent()).removeClass('active');
+        $(href).siblings('.tab-pane.active').removeClass('active');
         $(href).addClass('active');
 
         /*

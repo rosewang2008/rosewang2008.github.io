@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<div class="docs-section post">
+  <p class="post-back"><a href="{{ site.baseurl }}/index.html#writing">&larr; All writing</a></p>
+  <h3 class="post-title">{{ page.title }}</h3>
+  <p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
+
+  {% if page.external_url %}
+    <meta http-equiv="refresh" content="0; url={{ page.external_url }}">
+    <p>This post lives on another site: <a href="{{ page.external_url }}">read it here</a>.</p>
+  {% else %}
+  <div class="post-content">
+    {{ content }}
+  </div>
+  {% endif %}
+</div>

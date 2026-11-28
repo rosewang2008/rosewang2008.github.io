@@ -13,113 +13,65 @@ title: Home
     I earned my B.Sc. in Computer Science from MIT and interned at Google Brain Robotics (2019), Google Brain (2020), and Ai2 (2024). I grew up in Finland and Germany, where I became passionate about languages — I'm certified in German (Abitur), Chinese (HSK Level 6), French (DELF B2), and Spanish (DELE B2), and received the European plurilingual excellence award.
   </p>
 </div>
-<div class="docs-section" id="news">
-  <h4>Recent News</h4>
-  {% assign current_talks = site.data.news.news | where: "category", "current" %}
-  {% for talk in current_talks %}
-    <b>{{ talk.time }}</b>: {{ talk.events }}</a> </br>
-  {% endfor %}
-</div>
 
-
-<div class="docs-section" id="publications">
-  <h4>Publications</h4>
-
-  <p>Please find all publications on my <a href="https://scholar.google.com/citations?user=V-dlwF4AAAAJ&hl=en" target="_blank">Google Scholar</a>.  </p>
-  <p>* denotes equal contributions.</p>
+<!-- ========== WRITING ========== -->
+<div class="docs-section" id="writing">
+  <h4>Writing</h4>
 
   <ul class="tab-nav">
-    <li><div class="button active" data-ref="#papers-sel">Selected and Recent Papers</div></li>
-    <li><div class="button" data-ref="#papers-all">All</div></li>    
+    <li><div class="button active" data-ref="#writing-blog">Blog</div></li>
+    <li><div class="button" data-ref="#writing-publications">Publications</div></li>
   </ul>
 
   <div class="tab-content">
 
-    <div class="tab-pane active" id="papers-sel">
-      {% assign papers = site.data.publications.papers | where: "selected", "y" %}
-      {% for paper in papers %}
-        <div class="paper">
-          <p class="title"><b>{{ paper.title }}</b>
-            {% if paper.paper_pdf %}
-              <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">PDF</a>
-            {% endif %}
-            {% if paper.pap %}
-              <a class="button" href="{{ paper.pap }}" target="_blank">Preregistration</a>
-            {% endif %}
-            {% if paper.slides %}
-              <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank">Slides</a>
-            {% endif %}
-            {% if paper.poster %}
-              <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank">Poster</a>
-            {% endif %}
-            {% if paper.video %}
-              <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-            {% endif %}
-            {% if paper.code %}
-              <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-            {% endif %}
-          </p>
-          <p>{{ paper.authors }}</p>
-          <p><i>{{ paper.venue }}</i></p>
-          <p><i>{{ paper.extra_venue }}</i></p>
-          {% if paper.award %}
-            <p><b style="color:#4682b4">{{ paper.award }}</b></p>
+    <!-- Blog -->
+    <div class="tab-pane active" id="writing-blog">
+      {% for post in site.posts %}
+        <div class="blog-entry">
+          {% if post.external_url %}
+            <p class="title"><a href="{{ post.external_url }}" target="_blank"><b>{{ post.title }}</b></a></p>
+          {% else %}
+            <p class="title"><a href="{{ post.url | prepend: site.baseurl }}"><b>{{ post.title }}</b></a></p>
           {% endif %}
-          {% if paper.news %}
-            <p><b style="color:#4682b4">{{ paper.news }}</b></p>
-          {% endif %}
-           <div class="paper-buttons">
-
-          </div>
+          <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+          {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+          {% if post.note %}<p class="blog-note">{{ post.note }}</p>{% endif %}
         </div>
       {% endfor %}
     </div>
 
-    <!-- All PAPERS -->
-    <div class="tab-pane" id="papers-all">
-      {% assign papers = site.data.publications.papers %}
-      {% for paper in papers %}
-        <div class="paper">
-          <p class="title"><b>{{ paper.title }}</b>
-            {% if paper.paper_pdf %}
-              <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">PDF</a>
-            {% endif %}
-            {% if paper.pap %}
-              <a class="button" href="{{ paper.pap }}" target="_blank">Preregistration</a>
-            {% endif %}
-            {% if paper.slides %}
-              <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank">Slides</a>
-            {% endif %}
-            {% if paper.poster %}
-              <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank">Poster</a>
-            {% endif %}
-            {% if paper.video %}
-              <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-            {% endif %}
-            {% if paper.code %}
-              <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-            {% endif %}
-          </p>
-          <p>{{ paper.authors }}</p>
-          <p><i>{{ paper.venue }}</i></p>
-          <p><i>{{ paper.extra_venue }}</i></p>
-          {% if paper.award %}
-          <p><b style="color:#4682b4">{{ paper.award }}</b></p>
-          {% endif %}
-          {% if paper.news %}
-            <p><b style="color:#4682b4">{{ paper.news }}</b></p>
-          {% endif %}
-          <div class="paper-buttons">
+    <!-- Publications -->
+    <div class="tab-pane" id="writing-publications">
+      <p><a href="https://scholar.google.com/citations?user=V-dlwF4AAAAJ&hl=en" target="_blank">Google Scholar</a>. * denotes equal contributions.</p>
 
-          </div>
-        </div>
+      <!-- Selected and recent papers first, then everything else (original order within each group) -->
+      {% assign selected_papers = site.data.publications.papers | where: "selected", "y" %}
+      {% for paper in selected_papers %}
+        {% include paper.html paper=paper %}
+      {% endfor %}
+      {% for paper in site.data.publications.papers %}
+        {% unless paper.selected == "y" %}
+          {% include paper.html paper=paper %}
+        {% endunless %}
       {% endfor %}
     </div>
-    
+
+  </div>
+</div>
+
+<!-- ========== NEWS ========== -->
+<div class="docs-section" id="news">
+  <h4>Recent News</h4>
+  {% assign current_talks = site.data.news.news | where: "category", "current" %}
+  {% for talk in current_talks %}
+    <b>{{ talk.time }}</b>: {{ talk.events }}<br>
+  {% endfor %}
+</div>
+
 <div class="docs-section" id="ack">
   <h4>Acknowledgement</h4>
   <p>
     This website uses the website design and template by <a href="https://github.com/msaveski/www_personal">Martin Saveski</a>
   </p>
-
 </div>

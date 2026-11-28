@@ -5,3 +5,7 @@ includes:    ./_includes
 collections:
   projects:
     output: true
+
+# Blog posts live in _posts/ and are served at /blog/<title>/
+permalink: /blog/:title/
+markdown: kramdown
